@@ -10,7 +10,7 @@ export function Logo({ inverted }: { inverted?: boolean }) {
       <img src={LOGO_URL} alt="" aria-hidden width={44} height={44} className="h-11 w-11 shrink-0" />
       <span className="leading-tight">
         <span className={`block text-lg font-extrabold ${inverted ? "text-charcoal-foreground" : "text-foreground"}`}>ג'ינג'י</span>
-        <span className={`block text-xs ${inverted ? "text-muted-foreground" : "text-muted-foreground"}`}>סוכנות לביטוח</span>
+        <span className={`block text-xs ${inverted ? "text-muted-foreground" : "text-muted-foreground"}`}>סוכנות לביטוח בע"מ</span>
       </span>
     </Link>
   );

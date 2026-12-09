@@ -57,7 +57,7 @@ export function LeadForm({
     const payload: Record<string, string> = {
       access_key: LEADS_FORM_KEY,
       subject: `ליד חדש מהאתר – ${FORM_TYPE_LABELS[formType]} – ${name}`,
-      from_name: "אתר ג'ינג'י סוכנות לביטוח",
+      from_name: "אתר ג'ינג'י סוכנות לביטוח בע\"מ",
       "סוג פנייה": FORM_TYPE_LABELS[formType],
       "שם מלא": name,
       "טלפון": phone,

@@ -5,7 +5,7 @@ import { PageHero } from "@/components/site/Layout";
 import { LeadForm, BASIC_FIELDS } from "@/components/site/LeadForm";
 
 export const Route = createFileRoute("/contact")({
-  head: () => pageHead("צור קשר – סוכנות ביטוח בראשון לציון", "צרו קשר עם ג'ינג'י סוכנות לביטוח: משרד בפאול גורינגר 4, ראשון לציון, קומה 7, יחידה 713. טלפון, וואטסאפ, מייל וטופס פנייה.", "/contact"),
+  head: () => pageHead("צור קשר – סוכנות ביטוח בראשון לציון", "צרו קשר עם ג'ינג'י סוכנות לביטוח בע\"מ: משרד בפאול גורינגר 4, ראשון לציון, קומה 7, יחידה 713. טלפון, וואטסאפ, מייל וטופס פנייה.", "/contact"),
   component: Contact,
 });
 

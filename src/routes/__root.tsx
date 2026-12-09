@@ -17,7 +17,7 @@ import { ScrollFX } from "@/components/site/ScrollFX";
 import { LOGO_URL, SITE, SITE_URL } from "@/lib/site";
 
 // Other ways people may write the business name.
-const ALT_NAMES = ["גינגי סוכנות לביטוח", "JINJI סוכנות לביטוח", "Jinji Insurance Agency"];
+const ALT_NAMES = ["ג'ינג'י סוכנות לביטוח", "גינגי סוכנות לביטוח", "JINJI סוכנות לביטוח", "Jinji Insurance Agency"];
 
 // Tells Google the site's name (WebSite) and that this is an insurance agency
 // with its contact details and opening hours (InsuranceAgency).

@@ -1,8 +1,8 @@
-// Business details of ג'ינג'י סוכנות לביטוח.
+// Business details of ג'ינג'י סוכנות לביטוח בע"מ. The name always carries בע"מ.
 export const SITE = {
-  name: "ג'ינג'י סוכנות לביטוח",
+  name: "ג'ינג'י סוכנות לביטוח בע\"מ",
   legalName: "ג'ינג'י סוכנות לביטוח בע\"מ",
-  shortName: "ג'ינג'י סוכנות לביטוח",
+  shortName: "ג'ינג'י סוכנות לביטוח בע\"מ",
   address: "פאול גורינגר 4, ראשון לציון, קומה 7, יחידה 713",
   email: "drorgingim1@gmail.com",
   phoneDisplay: "050-796-3007",

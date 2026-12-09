@@ -10,7 +10,7 @@ import { PolicyDrawing } from "@/components/site/PolicyDrawing";
 import { ServiceArt, type ArtKey } from "@/components/site/ServiceArt";
 
 export const Route = createFileRoute("/")({
-  head: () => pageHead("כל ענפי הביטוח, התמחות בביטוחי בריאות", "ג'ינג'י סוכנות לביטוח – ביטוח בריאות, חיים, רכב, דירה, עסקים, נסיעות לחו\"ל ופנסיה מול כל חברות הביטוח. סוכנות בראשון לציון עם 30+ שנות ניסיון וליווי אישי.", "/"),
+  head: () => pageHead("כל ענפי הביטוח, התמחות בביטוחי בריאות", "ג'ינג'י סוכנות לביטוח בע\"מ – ביטוח בריאות, חיים, רכב, דירה, עסקים, נסיעות לחו\"ל ופנסיה מול כל חברות הביטוח. סוכנות בראשון לציון עם 30+ שנות ניסיון וליווי אישי.", "/"),
   component: Index,
 });
 
@@ -43,7 +43,7 @@ function Index() {
         <PlusGrid className="-right-10 bottom-0 h-64 w-80" />
         <div className="container-site relative grid min-h-[min(86vh,760px)] items-center gap-10 py-14 lg:grid-cols-[1.05fr_1fr]">
           <div>
-            <p className="block-rise text-sm font-bold text-primary-deep">ג'ינג'י סוכנות לביטוח · כל ענפי הביטוח</p>
+            <p className="block-rise text-sm font-bold text-primary-deep">ג'ינג'י סוכנות לביטוח בע"מ · כל ענפי הביטוח</p>
             <h1 className="block-rise mt-5 text-5xl font-extrabold leading-[1.02] tracking-tight md:text-7xl" style={{ animationDelay: "0.15s" }}>
               שומרים על מה שחשוב.<br /><span className="text-primary">מלווים אנשים.</span>
             </h1>
@@ -102,7 +102,7 @@ function Index() {
         <div className="container-site relative mx-auto max-w-3xl text-center">
           <h2 className="reveal text-4xl font-extrabold md:text-6xl">הסיפור שלנו</h2>
           <p className="reveal mt-8 text-lg leading-relaxed text-muted-foreground">
-            ביטוח הוא לא עוד מסמך במגירה. זו הבריאות של המשפחה, הבית, העסק שנבנה בעבודה קשה והחיסכון לעתיד. בג'ינג'י סוכנות לביטוח אנחנו מלווים כבר יותר משלושה עשורים אלפי לקוחות – עם היכרות עמוקה עם עולם הביטוח, שקיפות מלאה ויחס אישי, גם ביום שבו צריך את הביטוח באמת.
+            ביטוח הוא לא עוד מסמך במגירה. זו הבריאות של המשפחה, הבית, העסק שנבנה בעבודה קשה והחיסכון לעתיד. בג'ינג'י סוכנות לביטוח בע"מ אנחנו מלווים כבר יותר משלושה עשורים אלפי לקוחות – עם היכרות עמוקה עם עולם הביטוח, שקיפות מלאה ויחס אישי, גם ביום שבו צריך את הביטוח באמת.
           </p>
           <Link to="/about" className="reveal mt-10 inline-flex items-center gap-4 font-bold">
             <span className="h-px w-16 bg-foreground md:w-28" />קרא עוד<span className="h-px w-16 bg-foreground md:w-28" />

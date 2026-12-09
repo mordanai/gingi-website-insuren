@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { pageHead } from "@/lib/site";
 
 export const Route = createFileRoute("/about")({
-  head: () => pageHead("אודות – דרור מורדן", "ג'ינג'י סוכנות לביטוח נוסדה על ידי דרור מורדן – סוכן ביטוח ומאמן אישי, עסקי ומשפחתי, עם למעלה מ-30 שנות ניסיון, עבודה מול כל חברות הביטוח והתמחות בביטוחי בריאות.", "/about"),
+  head: () => pageHead("אודות – דרור מורדן", "ג'ינג'י סוכנות לביטוח בע\"מ נוסדה על ידי דרור מורדן – סוכן ביטוח ומאמן אישי, עסקי ומשפחתי, עם למעלה מ-30 שנות ניסיון, עבודה מול כל חברות הביטוח והתמחות בביטוחי בריאות.", "/about"),
   component: About,
 });
 
@@ -47,7 +47,7 @@ function About() {
         <div className="container-site grid items-center gap-6 py-12 md:grid-cols-[1fr_17rem] md:py-16 lg:grid-cols-[1fr_23rem]">
           <div>
             <span className="eyebrow">אודות · מי עומד מאחורי הסוכנות</span>
-            <h1 className="mt-4 text-4xl font-extrabold md:text-5xl">ג'ינג'י סוכנות לביטוח</h1>
+            <h1 className="mt-4 text-4xl font-extrabold md:text-5xl">ג'ינג'י סוכנות לביטוח בע"מ</h1>
             <p className="mt-4 max-w-2xl text-2xl font-medium leading-snug md:text-3xl">ניסיון של שלושה עשורים.<br />יחס אישי לכל לקוח.</p>
             <p className="mt-4 max-w-xl leading-relaxed text-muted-foreground">דרור מורדן — היכרות עמוקה עם עולם הביטוח, עבודה מול כל החברות והתמחות בביטוחי בריאות. עם אנשים, בשביל אנשים.</p>
           </div>
@@ -64,7 +64,7 @@ function About() {
             <h2 className="mt-6 text-3xl font-extrabold md:text-4xl">דרור מורדן</h2>
             <p className="mt-2 font-bold text-primary-deep">מייסד ומנכ״ל · סוכן ביטוח</p>
             <p className="mt-1 text-sm font-medium text-muted-foreground">מאמן אישי | עסקי | משפחתי</p>
-            <p className="mt-6 text-lg leading-relaxed">בנה את ג'ינג'י סוכנות לביטוח מאפס, ומביא איתו למעלה מ־30 שנות ניסיון בעולם הביטוח.</p>
+            <p className="mt-6 text-lg leading-relaxed">בנה את ג'ינג'י סוכנות לביטוח בע"מ מאפס, ומביא איתו למעלה מ־30 שנות ניסיון בעולם הביטוח.</p>
             <p className="mt-4 leading-relaxed text-muted-foreground">הניסיון של דרור הוא הבסיס לפעילות הסוכנות: היכרות עם כל חברות הביטוח, הבנה של מה שכתוב באותיות הקטנות וליווי אישי. לאורך הדרך, הקשר עם האנשים נשאר במרכז — הקשבה, שיקול דעת ומילה שאפשר לסמוך עליה.</p>
             <p className="mt-4 leading-relaxed text-muted-foreground">לצד עבודתו כסוכן ביטוח, דרור הוא גם מאמן אישי, עסקי ומשפחתי. הוא מביא את אותה הקשבה לכל שיחה על ביטוח: להבין קודם מה חשוב לכם ולמשפחה שלכם, ורק אחר כך לבנות את הכיסוי. דרור מוביל גם את ג'ינג'י נכסים, משרד לתיווך ויזמות נדל״ן.</p>
             <div className="about-profile-rule mt-8" aria-hidden="true" />
@@ -85,7 +85,7 @@ function About() {
           <span className="eyebrow">מה מקבלים אצלנו</span>
           <h2 className="mt-4 text-3xl font-extrabold">מה זה אומר בשבילכם</h2>
           <table className="about-matrix mt-8 w-full table-fixed border-collapse text-start">
-            <caption className="sr-only">מה מקבלים בג'ינג'י סוכנות לביטוח ומה זה אומר עבור הלקוח</caption>
+            <caption className="sr-only">מה מקבלים בג'ינג'י סוכנות לביטוח בע"מ ומה זה אומר עבור הלקוח</caption>
             <thead><tr><th scope="col" className="w-1/4">התחום</th><th scope="col">מה יש לנו</th><th scope="col">מה זה אומר בשבילכם</th></tr></thead>
             <tbody>{commitments.map((row) => <tr key={row.topic} className="about-matrix-row"><th scope="row">{row.topic}</th><td>{row.what}</td><td>{row.forYou}</td></tr>)}</tbody>
             <tfoot>
@@ -106,7 +106,7 @@ function About() {
             <h2 className="mt-4 text-3xl font-extrabold">נבנה מאפס.<br />ממשיך קדימה.</h2>
           </div>
           <div className="text-lg leading-relaxed text-muted-foreground">
-            <p>ג'ינג'י סוכנות לביטוח נוסדה על ידי דרור מורדן, מתוך עשייה וניסיון שנצברו לאורך למעלה משלושה עשורים.</p>
+            <p>ג'ינג'י סוכנות לביטוח בע"מ נוסדה על ידי דרור מורדן, מתוך עשייה וניסיון שנצברו לאורך למעלה משלושה עשורים.</p>
             <p className="mt-5">הסוכנות עובדת מול כל חברות הביטוח ובכל ענפי הביטוח: בריאות, חיים, רכב, דירה, עסקים, נסיעות לחו״ל ופנסיה, עם התמחות בביטוחי בריאות. מה שמחבר את כל התחומים הוא אותו יחס אישי: להבין את הצרכים, לדבר בגובה העיניים וללוות אתכם לאורך הדרך, גם כשצריך להגיש תביעה.</p>
           </div>
         </div>
