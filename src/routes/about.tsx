@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { pageHead } from "@/lib/site";
 
 export const Route = createFileRoute("/about")({
-  head: () => pageHead("אודות – דרור והראל מורדן", "האנשים שמאחורי ג'ינג'י סוכנות לביטוח: דרור מורדן, המייסד עם למעלה מ-30 שנות ניסיון בביטוח, והראל מורדן, סמנכ״ל ומומחה AI ואוטומציות.", "/about"),
+  head: () => pageHead("אודות – דרור מורדן", "ג'ינג'י סוכנות לביטוח נוסדה על ידי דרור מורדן, עם למעלה מ-30 שנות ניסיון בביטוח, עבודה מול כל חברות הביטוח והתמחות בביטוחי בריאות.", "/about"),
   component: About,
 });
 
@@ -13,10 +13,10 @@ const strengths = [
   { title: "שקיפות", text: "שיחה פתוחה ומידע ברור בכל שלב." },
 ];
 
-const perspectives = [
-  { topic: "נקודת המבט", dror: "ניסיון מצטבר והיכרות עמוקה עם עולם הביטוח", harel: "חשיבה צעירה, סקרנות וראייה טכנולוגית" },
-  { topic: "הכלים", dror: "ידע מהשטח והיכרות עם כל חברות הביטוח", harel: "בינה מלאכותית ואוטומציות" },
-  { topic: "הגישה", dror: "שיקול דעת וקשר אישי", harel: "יוזמה, מסירות ורצון להתקדם" },
+const commitments = [
+  { topic: "הניסיון", what: "למעלה מ־30 שנה בעולם הביטוח", forYou: "יודעים מה לשאול, מה לבדוק ואיפה מסתתרים הפערים" },
+  { topic: "הבחירה", what: "עבודה מול כל חברות הביטוח", forYou: "משווים בשבילכם, ולא מוכרים מוצר של חברה אחת" },
+  { topic: "הליווי", what: "קשר אישי וזמינות", forYou: "כתובת אחת לכל שאלה, גם כשצריך להגיש תביעה" },
 ];
 
 function ExperienceDrawing() {
@@ -46,19 +46,19 @@ function About() {
       <section className="about-intro border-b border-border">
         <div className="container-site grid items-center gap-6 py-12 md:grid-cols-[1fr_17rem] md:py-16 lg:grid-cols-[1fr_23rem]">
           <div>
-            <span className="eyebrow">אודות · האנשים שמאחורי העסק</span>
+            <span className="eyebrow">אודות · מי עומד מאחורי הסוכנות</span>
             <h1 className="mt-4 text-4xl font-extrabold md:text-5xl">ג'ינג'י סוכנות לביטוח</h1>
-            <p className="mt-4 max-w-2xl text-2xl font-medium leading-snug md:text-3xl">ניסיון של שלושה עשורים.<br />אנרגיה של דור חדש.</p>
-            <p className="mt-4 max-w-xl leading-relaxed text-muted-foreground">דרור והראל מורדן — חיבור בין היכרות עמוקה עם עולם הביטוח לחשיבה צעירה וטכנולוגית. עם אנשים, בשביל אנשים.</p>
+            <p className="mt-4 max-w-2xl text-2xl font-medium leading-snug md:text-3xl">ניסיון של שלושה עשורים.<br />יחס אישי לכל לקוח.</p>
+            <p className="mt-4 max-w-xl leading-relaxed text-muted-foreground">דרור מורדן — היכרות עמוקה עם עולם הביטוח, עבודה מול כל החברות והתמחות בביטוחי בריאות. עם אנשים, בשביל אנשים.</p>
           </div>
           <div className="hidden md:block"><ExperienceDrawing /></div>
         </div>
       </section>
-      <section aria-label="הצוות" className="border-b border-border">
-        <div className="container-site grid md:grid-cols-2">
+      <section aria-label="המייסד" className="border-b border-border">
+        <div className="container-site grid md:grid-cols-[1.4fr_1fr]">
           <article className="about-profile py-10 md:py-14 md:pe-12">
             <div className="flex items-baseline justify-between gap-4">
-              <span className="text-sm font-bold text-primary-deep">01 / ניסיון והובלה</span>
+              <span className="text-sm font-bold text-primary-deep">ניסיון והובלה</span>
               <span dir="ltr" className="text-5xl font-light text-primary-deep" aria-label="למעלה משלושים שנות ניסיון">30+</span>
             </div>
             <h2 className="mt-6 text-3xl font-extrabold md:text-4xl">דרור מורדן</h2>
@@ -66,35 +66,31 @@ function About() {
             <p className="mt-6 text-lg leading-relaxed">בנה את ג'ינג'י סוכנות לביטוח מאפס, ומביא איתו למעלה מ־30 שנות ניסיון בעולם הביטוח.</p>
             <p className="mt-4 leading-relaxed text-muted-foreground">הניסיון של דרור הוא הבסיס לפעילות הסוכנות: היכרות עם כל חברות הביטוח, הבנה של מה שכתוב באותיות הקטנות וליווי אישי. לאורך הדרך, הקשר עם האנשים נשאר במרכז — הקשבה, שיקול דעת ומילה שאפשר לסמוך עליה.</p>
             <div className="about-profile-rule mt-8" aria-hidden="true" />
-            <p className="mt-4 text-sm font-medium">ניסיון מהשטח / ראייה רחבה / יחס אישי</p>
+            <p className="mt-4 text-sm font-medium">ניסיון מהשטח / כל חברות הביטוח / יחס אישי</p>
           </article>
-          <article className="about-profile border-t border-border py-10 md:border-s md:border-t-0 md:py-14 md:ps-12">
-            <div className="flex items-baseline justify-between gap-4">
-              <span className="text-sm font-bold text-primary-deep">02 / חדשנות ויוזמה</span>
-              <span dir="ltr" className="text-5xl font-light text-primary-deep">AI</span>
-            </div>
-            <h2 className="mt-6 text-3xl font-extrabold md:text-4xl">הראל מורדן</h2>
-            <p className="mt-2 font-bold text-primary-deep">סמנכ״ל · מומחה AI ואוטומציות</p>
-            <p className="mt-6 text-lg leading-relaxed">מביא לחברה כוח צעיר וחשיבה חדשה, עם מומחיות בבינה מלאכותית ובאוטומציות.</p>
-            <p className="mt-4 leading-relaxed text-muted-foreground">הראל מחבר בין טכנולוגיה לאנשים: סקרנות לדרכים חדשות, רצון להצליח ומסירות לעשייה. לצד היוזמה והאנרגיה, הוא מביא סבלנות, הקשבה והתמדה — כי גם בעולם שמתקדם מהר, יחס אישי הוא לא משהו שמחליפים.</p>
-            <div className="about-profile-rule mt-8" aria-hidden="true" />
-            <p className="mt-4 text-sm font-medium">חשיבה חדשה / מסירות / סבלנות</p>
-          </article>
+          <dl className="grid content-center border-t border-border md:border-s md:border-t-0">
+            {[["30+", "שנות ניסיון בביטוח"], ["10,000+", "לקוחות"], ["כל", "חברות הביטוח"]].map(([v, l]) => (
+              <div key={l} className="border-b border-border py-6 last:border-b-0 md:ps-12">
+                <dd dir="ltr" className="text-right text-4xl font-extrabold text-primary md:text-5xl">{v}</dd>
+                <dt className="mt-1 text-sm text-muted-foreground">{l}</dt>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
       <section className="border-b border-border py-12 md:py-16">
         <div className="container-site">
-          <span className="eyebrow">שתי נקודות מבט · דרך אחת</span>
-          <h2 className="mt-4 text-3xl font-extrabold">הניסיון פוגש את החדשנות</h2>
+          <span className="eyebrow">מה מקבלים אצלנו</span>
+          <h2 className="mt-4 text-3xl font-extrabold">מה זה אומר בשבילכם</h2>
           <table className="about-matrix mt-8 w-full table-fixed border-collapse text-start">
-            <caption className="sr-only">תחומי החוזק המשלימים של דרור והראל</caption>
-            <thead><tr><th scope="col" className="w-1/4">החיבור</th><th scope="col">דרור</th><th scope="col">הראל</th></tr></thead>
-            <tbody>{perspectives.map((row) => <tr key={row.topic} className="about-matrix-row"><th scope="row">{row.topic}</th><td>{row.dror}</td><td>{row.harel}</td></tr>)}</tbody>
+            <caption className="sr-only">מה מקבלים בג'ינג'י סוכנות לביטוח ומה זה אומר עבור הלקוח</caption>
+            <thead><tr><th scope="col" className="w-1/4">התחום</th><th scope="col">מה יש לנו</th><th scope="col">מה זה אומר בשבילכם</th></tr></thead>
+            <tbody>{commitments.map((row) => <tr key={row.topic} className="about-matrix-row"><th scope="row">{row.topic}</th><td>{row.what}</td><td>{row.forYou}</td></tr>)}</tbody>
             <tfoot>
               <tr className="about-matrix-row about-matrix-foot">
                 <td colSpan={3}>
-                  <span className="about-matrix-foot-label">והמפגש בין השניים</span>
-                  <strong>נקודות מבט שונות, מטרה אחת משותפת — ההצלחה שלכם.</strong>
+                  <span className="about-matrix-foot-label">ובשורה התחתונה</span>
+                  <strong>ביטוח שמתאים לכם, ומישהו שעומד מאחוריו.</strong>
                 </td>
               </tr>
             </tfoot>
@@ -108,7 +104,7 @@ function About() {
             <h2 className="mt-4 text-3xl font-extrabold">נבנה מאפס.<br />ממשיך קדימה.</h2>
           </div>
           <div className="text-lg leading-relaxed text-muted-foreground">
-            <p>ג'ינג'י סוכנות לביטוח נוסדה על ידי דרור מורדן, מתוך עשייה וניסיון שנצברו לאורך למעלה משלושה עשורים. היום, לצד הניסיון הזה, הראל מוסיף נקודת מבט צעירה ומומחיות טכנולוגית.</p>
+            <p>ג'ינג'י סוכנות לביטוח נוסדה על ידי דרור מורדן, מתוך עשייה וניסיון שנצברו לאורך למעלה משלושה עשורים.</p>
             <p className="mt-5">הסוכנות עובדת מול כל חברות הביטוח ובכל ענפי הביטוח: בריאות, חיים, רכב, דירה, עסקים, נסיעות לחו״ל ופנסיה, עם התמחות בביטוחי בריאות. מה שמחבר את כל התחומים הוא אותו יחס אישי: להבין את הצרכים, לדבר בגובה העיניים וללוות אתכם לאורך הדרך, גם כשצריך להגיש תביעה.</p>
           </div>
         </div>
