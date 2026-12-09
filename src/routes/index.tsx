@@ -8,6 +8,7 @@ import { FormSection } from "@/components/site/Layout";
 import { Blueprint } from "@/components/site/Blueprint";
 import { PolicyDrawing } from "@/components/site/PolicyDrawing";
 import { ServiceArt, type ArtKey } from "@/components/site/ServiceArt";
+import { Slogan } from "@/components/site/Slogan";
 
 export const Route = createFileRoute("/")({
   head: () => pageHead("כל ענפי הביטוח, התמחות בביטוחי בריאות", "ג'ינג'י סוכנות לביטוח בע\"מ – ביטוח בריאות, חיים, רכב, דירה, עסקים, נסיעות לחו\"ל ופנסיה מול כל חברות הביטוח. סוכנות בראשון לציון עם 30+ שנות ניסיון וליווי אישי.", "/"),
@@ -176,6 +177,8 @@ function Index() {
           </div>
         </div>
       </section>
+
+      <Slogan />
 
       <FormSection id="contact" title="בדיקת תיק ביטוח ללא עלות" subtitle="השאירו פרטים ונחזור אליכם בהקדם.">
         <LeadForm formType="general" fields={[...BASIC_FIELDS, { name: "topic", label: "מה תרצו לבדוק?", type: "select", options: INSURANCE_TOPICS }, { name: "notes", label: "במה נוכל לעזור?", type: "textarea" }]} submitLabel="חזרו אליי" />
