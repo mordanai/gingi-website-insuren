@@ -4,19 +4,19 @@ import drorBack from "@/assets/dror-back.jpg";
 import { SITE, telUrl } from "@/lib/site";
 
 // Dror's long-running slogan, rebuilt from the original poster: the photo is the original
-// (old text removed, enlarged), and every word on it is real text so it stays sharp,
+// (old text removed, cleaned, enlarged, fading into the white page), and every word on it is
+// real text so it stays sharp,
 // readable by screen readers and searchable.
 export function Slogan() {
   return (
     <section className="border-t border-border py-24 md:py-32" aria-labelledby="slogan-title">
       <div className="container-site grid items-center gap-12 lg:grid-cols-[minmax(0,26rem)_1fr] lg:gap-20">
         <figure className="slogan-poster mx-auto w-full max-w-[26rem]">
-          <img src={drorBack} alt="דרור מורדן בחליפה, מצולם מאחור" width={846} height={1116} loading="lazy" />
+          <img src={drorBack} alt="דרור מורדן בחליפה, מצולם מאחור" width={1080} height={1488} loading="lazy" />
           <div className="slogan-text">
             <p className="slogan-hand" lang="he">לעורפו של עניין!</p>
             <p className="slogan-lines">החזית היא המעניינת!<br />אותה תכיר בפגישה</p>
             <p className="slogan-name">דרור הג'ינג'י</p>
-            <a href={telUrl()} className="slogan-phone" dir="ltr" aria-label={`חיוג לדרור: ${SITE.phoneDisplay}`}>{SITE.phoneDisplay.replace(/-(\d{3})-/, "-$1")}</a>
           </div>
         </figure>
         <div className="reveal">
