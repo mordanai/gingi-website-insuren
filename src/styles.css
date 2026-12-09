@@ -566,11 +566,11 @@ a.svc-card:focus-visible { outline: 3px solid var(--ring); outline-offset: 3px; 
   }
 }
 
-/* Dror's slogan poster: original photo (white background, bottom fading into the page)
+/* Dror's slogan poster: original photo (white background, soft cut-out edges)
    with the words laid over the jacket as real text. Container units keep it one picture. */
 .slogan-poster { position: relative; container-type: inline-size; aspect-ratio: 1080 / 1488; }
 .slogan-poster img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.slogan-text { position: absolute; inset: 53% 6% 17% 6%; display: flex; flex-direction: column; align-items: center; text-align: center; color: #fff; translate: -3% 0; }
+.slogan-text { position: absolute; inset: 53% 6% 8% 6%; display: flex; flex-direction: column; align-items: center; text-align: center; color: #fff; translate: -3% 0; }
 .slogan-hand { font-family: "Amatic SC", var(--font-sans); font-weight: 700; font-size: 14cqw; white-space: nowrap; line-height: 1; color: oklch(0.72 0.17 52); rotate: -2deg; text-shadow: 0 1px 0 oklch(0 0 0 / .25); }
 .slogan-lines { margin-top: 6cqw; font-size: 6.1cqw; font-weight: 800; line-height: 1.4; }
 .slogan-name { margin-top: 2.5cqw; font-size: 6.4cqw; font-weight: 800; color: oklch(0.72 0.17 52); }
