@@ -8,10 +8,9 @@ import {
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import type { ReactNode } from "react";
 
 import appCss from "../styles.css?url";
-import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Header, Footer, FloatingActions } from "@/components/site/Layout";
 import { ScrollFX } from "@/components/site/ScrollFX";
 import { LOGO_URL, SITE, SITE_URL } from "@/lib/site";
@@ -61,16 +60,16 @@ function NotFoundComponent() {
       <div className="max-w-md text-center">
         <img src={LOGO_URL} alt="" aria-hidden width={72} height={72} className="mx-auto h-18 w-18" />
         <h1 className="mt-6 text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
+        <h2 className="mt-4 text-xl font-semibold text-foreground">העמוד לא נמצא</h2>
         <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
+          העמוד שחיפשתם לא קיים או שהועבר למקום אחר.
         </p>
         <div className="mt-6">
           <Link
             to="/"
             className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
-            Go home
+            לדף הבית
           </Link>
         </div>
       </div>
@@ -81,19 +80,16 @@ function NotFoundComponent() {
 function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
-  useEffect(() => {
-    reportLovableError(error, { boundary: "tanstack_root_error_component" });
-  }, [error]);
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
         <img src={LOGO_URL} alt="" aria-hidden width={72} height={72} className="mx-auto h-18 w-18" />
         <h1 className="mt-6 text-xl font-semibold tracking-tight text-foreground">
-          This page didn't load
+          העמוד לא נטען
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          Something went wrong on our end. You can try refreshing or head back home.
+          משהו השתבש אצלנו. אפשר לנסות שוב, לחזור לדף הבית או להתקשר אלינו: {SITE.phoneDisplay}.
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <button
@@ -103,13 +99,13 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
             }}
             className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
-            Try again
+            לנסות שוב
           </button>
           <a
             href="/"
             className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
           >
-            Go home
+            לדף הבית
           </a>
         </div>
       </div>
