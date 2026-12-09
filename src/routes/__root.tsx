@@ -11,17 +11,16 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
-import logoMark from "@/assets/jinji-logo.svg.asset.json";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Header, Footer, FloatingActions } from "@/components/site/Layout";
 import { ScrollFX } from "@/components/site/ScrollFX";
-import { SITE, SITE_URL } from "@/lib/site";
+import { LOGO_URL, SITE, SITE_URL } from "@/lib/site";
 
 // Other ways people may write the business name.
-const ALT_NAMES = ["גינגי נכסים", "JINJI נכסים", "Jinji Nechasim"];
+const ALT_NAMES = ["גינגי סוכנות לביטוח", "JINJI סוכנות לביטוח", "Jinji Insurance Agency"];
 
-// Tells Google the site's name (WebSite) and that this is a real estate agency
-// with its contact details (RealEstateAgent).
+// Tells Google the site's name (WebSite) and that this is an insurance agency
+// with its contact details and opening hours (InsuranceAgency).
 const BUSINESS_JSON_LD = {
   "@context": "https://schema.org",
   "@graph": [
@@ -33,11 +32,11 @@ const BUSINESS_JSON_LD = {
       inLanguage: "he-IL",
     },
     {
-      "@type": "RealEstateAgent",
+      "@type": "InsuranceAgency",
       name: SITE.name,
       alternateName: ALT_NAMES,
       url: SITE_URL,
-      logo: `${SITE_URL}/jinji-logo.png`,
+      logo: `${SITE_URL}${LOGO_URL}`,
       image: `${SITE_URL}/apple-touch-icon.png`,
       telephone: `+${SITE.phoneIntl}`,
       email: SITE.email,
@@ -47,7 +46,10 @@ const BUSINESS_JSON_LD = {
         addressLocality: "ראשון לציון",
         addressCountry: "IL",
       },
-      areaServed: { "@type": "Country", name: "ישראל" },
+      openingHoursSpecification: [
+        { "@type": "OpeningHoursSpecification", dayOfWeek: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"], opens: "09:00", closes: "22:00" },
+        { "@type": "OpeningHoursSpecification", dayOfWeek: "Friday", opens: "09:00", closes: "14:00" },
+      ],
     },
   ],
 };
@@ -56,7 +58,7 @@ function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
-        <img src={logoMark.url} alt="" aria-hidden width={72} height={72} className="mx-auto h-18 w-18" />
+        <img src={LOGO_URL} alt="" aria-hidden width={72} height={72} className="mx-auto h-18 w-18" />
         <h1 className="mt-6 text-7xl font-bold text-foreground">404</h1>
         <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
         <p className="mt-2 text-sm text-muted-foreground">
@@ -85,7 +87,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
-        <img src={logoMark.url} alt="" aria-hidden width={72} height={72} className="mx-auto h-18 w-18" />
+        <img src={LOGO_URL} alt="" aria-hidden width={72} height={72} className="mx-auto h-18 w-18" />
         <h1 className="mt-6 text-xl font-semibold tracking-tight text-foreground">
           This page didn't load
         </h1>
@@ -119,7 +121,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { name: "author", content: "ג'ינג'י נכסים" },
+      { name: "author", content: SITE.name },
       { property: "og:locale", content: "he_IL" },
     ],
     links: [

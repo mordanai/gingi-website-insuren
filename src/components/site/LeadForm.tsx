@@ -4,14 +4,15 @@ import { CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { LEADS_FORM_KEY } from "@/lib/site";
 
-export type FormType = "seller" | "buyer" | "development" | "general" | "properties";
+export type FormType = "health" | "life" | "car-home" | "business-travel" | "pension" | "general";
 
 const FORM_TYPE_LABELS: Record<FormType, string> = {
-  seller: "מוכרים ומשכירים",
-  buyer: "קונים ושוכרים",
-  development: "יזמות נדל\"ן",
+  health: "ביטוח בריאות",
+  life: "ביטוח חיים",
+  "car-home": "ביטוח רכב ודירה",
+  "business-travel": "ביטוח עסקים ונסיעות",
+  pension: "פנסיה וחיסכון",
   general: "פנייה כללית",
-  properties: "נכסים",
 };
 
 export type Field =
@@ -56,7 +57,7 @@ export function LeadForm({
     const payload: Record<string, string> = {
       access_key: LEADS_FORM_KEY,
       subject: `ליד חדש מהאתר – ${FORM_TYPE_LABELS[formType]} – ${name}`,
-      from_name: "אתר ג'ינג'י נכסים",
+      from_name: "אתר ג'ינג'י סוכנות לביטוח",
       "סוג פנייה": FORM_TYPE_LABELS[formType],
       "שם מלא": name,
       "טלפון": phone,
@@ -124,6 +125,7 @@ export function LeadForm({
           </div>
         );
       })}
+      <p className="sm:col-span-2 text-sm text-muted-foreground">אין צורך לכתוב בטופס מידע רפואי או מספרי פוליסות — את הפרטים נעבור יחד בשיחה.</p>
       <div className="sm:col-span-2 flex items-start gap-3">
         <input id={`${id}-consent`} name="consent" type="checkbox" className="mt-1 h-4 w-4 accent-primary" />
         <label htmlFor={`${id}-consent`} className="text-sm text-muted-foreground">

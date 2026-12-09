@@ -1,17 +1,16 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { Menu, X, Phone, Mail, MapPin, Accessibility, MessageCircle } from "lucide-react";
-import { NAV, SITE, telUrl, whatsappUrl } from "@/lib/site";
-import logoMark from "@/assets/jinji-logo.svg.asset.json";
-import { PlanDrawing } from "@/components/site/PlanDrawing";
+import { Menu, X, Phone, Mail, MapPin, Accessibility, MessageCircle, Clock } from "lucide-react";
+import { LOGO_URL, NAV, SITE, telUrl, whatsappUrl } from "@/lib/site";
+import { PolicyDrawing } from "@/components/site/PolicyDrawing";
 
 export function Logo({ inverted }: { inverted?: boolean }) {
   return (
     <Link to="/" className="flex items-center gap-3" aria-label={`${SITE.name} - דף הבית`}>
-      <img src={logoMark.url} alt="" aria-hidden width={44} height={44} className="h-11 w-11 shrink-0" />
+      <img src={LOGO_URL} alt="" aria-hidden width={44} height={44} className="h-11 w-11 shrink-0" />
       <span className="leading-tight">
-        <span className={`block text-lg font-extrabold ${inverted ? "text-charcoal-foreground" : "text-foreground"}`}>ג'ינג'י נכסים</span>
-        <span className={`block text-xs ${inverted ? "text-muted-foreground" : "text-muted-foreground"}`}>תיווך ויזמות</span>
+        <span className={`block text-lg font-extrabold ${inverted ? "text-charcoal-foreground" : "text-foreground"}`}>ג'ינג'י</span>
+        <span className={`block text-xs ${inverted ? "text-muted-foreground" : "text-muted-foreground"}`}>סוכנות לביטוח</span>
       </span>
     </Link>
   );
@@ -59,7 +58,7 @@ export function Footer() {
       <div className="container-site grid gap-10 py-14 md:grid-cols-3">
         <div>
           <Logo />
-          <p className="mt-4 max-w-xs text-sm text-muted-foreground">תיווך בכל סוגי הנכסים ויזמות נדל"ן, בפריסה ארצית ובליווי אישי.</p>
+          <p className="mt-4 max-w-xs text-sm text-muted-foreground">כל ענפי הביטוח, מול כל חברות הביטוח, עם התמחות בביטוחי בריאות וליווי אישי.</p>
         </div>
         <div>
           <h2 className="text-sm font-bold text-primary">ניווט</h2>
@@ -73,12 +72,13 @@ export function Footer() {
             <li className="flex gap-2"><MapPin className="h-4 w-4 shrink-0 text-primary" aria-hidden />{SITE.address}</li>
             <li className="flex gap-2"><Phone className="h-4 w-4 shrink-0 text-primary" aria-hidden /><a href={telUrl()}>{SITE.phoneDisplay}</a></li>
             <li className="flex gap-2"><Mail className="h-4 w-4 shrink-0 text-primary" aria-hidden /><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+            <li className="flex gap-2"><Clock className="h-4 w-4 shrink-0 text-primary" aria-hidden /><span>{SITE.hours.map((h) => `${h.days} ${h.time}`).join(" · ")}</span></li>
           </ul>
         </div>
       </div>
       <div className="border-t border-border">
         <div className="container-site flex flex-col gap-2 py-5 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} {SITE.name} · רישיון תיווך מס' {SITE.license}</p>
+          <p>© {new Date().getFullYear()} {SITE.name}</p>
           <p className="flex gap-4">
             <Link to="/accessibility" className="hover:text-primary">הצהרת נגישות</Link>
             <Link to="/privacy" className="hover:text-primary">מדיניות פרטיות</Link>
@@ -169,14 +169,18 @@ export function FormSection({
           </div>
 
           <aside className="form-aside" aria-label="פרטי התקשרות">
-            <img src={logoMark.url} alt="" aria-hidden className="form-aside-mark" />
+            <img src={LOGO_URL} alt="" aria-hidden className="form-aside-mark" />
             <div className="form-aside-body">
               <span className="form-aside-rule" aria-hidden />
-              <p className="mt-5 text-lg font-bold leading-snug">זמינים לשיחה, לפגישה או להערכת נכס — בלי התחייבות.</p>
+              <p className="mt-5 text-lg font-bold leading-snug">זמינים לשיחה, לפגישה או לבדיקת תיק ביטוח — בלי התחייבות.</p>
               <ul className="mt-6 space-y-4 text-[15px]">
                 <li className="flex items-start gap-3">
                   <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden />
                   <span className="font-medium text-foreground">{SITE.address}</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <Phone className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden />
+                  <a href={telUrl()} dir="ltr" className="font-medium text-foreground transition-colors hover:text-primary-deep">{SITE.phoneDisplay}</a>
                 </li>
                 <li className="flex items-start gap-3">
                   <Mail className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden />
@@ -185,7 +189,7 @@ export function FormSection({
               </ul>
             </div>
             <div className="form-aside-plan" aria-hidden>
-              <PlanDrawing />
+              <PolicyDrawing />
             </div>
           </aside>
         </div>

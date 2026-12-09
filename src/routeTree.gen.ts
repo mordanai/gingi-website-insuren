@@ -12,13 +12,13 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AccessibilityRouteImport } from './routes/accessibility'
-import { Route as BuyersRouteImport } from './routes/buyers'
+import { Route as BusinessTravelRouteImport } from './routes/business-travel'
+import { Route as CarHomeRouteImport } from './routes/car-home'
 import { Route as ContactRouteImport } from './routes/contact'
-import { Route as DevelopmentRouteImport } from './routes/development'
-import { Route as FaqRouteImport } from './routes/faq'
+import { Route as HealthRouteImport } from './routes/health'
+import { Route as LifeRouteImport } from './routes/life'
+import { Route as PensionRouteImport } from './routes/pension'
 import { Route as PrivacyRouteImport } from './routes/privacy'
-import { Route as PropertiesRouteImport } from './routes/properties'
-import { Route as SellersRouteImport } from './routes/sellers'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -35,9 +35,14 @@ const AccessibilityRoute = AccessibilityRouteImport.update({
   path: '/accessibility',
   getParentRoute: () => rootRouteImport,
 } as any)
-const BuyersRoute = BuyersRouteImport.update({
-  id: '/buyers',
-  path: '/buyers',
+const BusinessTravelRoute = BusinessTravelRouteImport.update({
+  id: '/business-travel',
+  path: '/business-travel',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CarHomeRoute = CarHomeRouteImport.update({
+  id: '/car-home',
+  path: '/car-home',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactRoute = ContactRouteImport.update({
@@ -45,14 +50,19 @@ const ContactRoute = ContactRouteImport.update({
   path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
-const DevelopmentRoute = DevelopmentRouteImport.update({
-  id: '/development',
-  path: '/development',
+const HealthRoute = HealthRouteImport.update({
+  id: '/health',
+  path: '/health',
   getParentRoute: () => rootRouteImport,
 } as any)
-const FaqRoute = FaqRouteImport.update({
-  id: '/faq',
-  path: '/faq',
+const LifeRoute = LifeRouteImport.update({
+  id: '/life',
+  path: '/life',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PensionRoute = PensionRouteImport.update({
+  id: '/pension',
+  path: '/pension',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyRoute = PrivacyRouteImport.update({
@@ -60,53 +70,42 @@ const PrivacyRoute = PrivacyRouteImport.update({
   path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
-const PropertiesRoute = PropertiesRouteImport.update({
-  id: '/properties',
-  path: '/properties',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SellersRoute = SellersRouteImport.update({
-  id: '/sellers',
-  path: '/sellers',
-  getParentRoute: () => rootRouteImport,
-} as any)
-
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/accessibility': typeof AccessibilityRoute
-  '/buyers': typeof BuyersRoute
+  '/business-travel': typeof BusinessTravelRoute
+  '/car-home': typeof CarHomeRoute
   '/contact': typeof ContactRoute
-  '/development': typeof DevelopmentRoute
-  '/faq': typeof FaqRoute
+  '/health': typeof HealthRoute
+  '/life': typeof LifeRoute
+  '/pension': typeof PensionRoute
   '/privacy': typeof PrivacyRoute
-  '/properties': typeof PropertiesRoute
-  '/sellers': typeof SellersRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/accessibility': typeof AccessibilityRoute
-  '/buyers': typeof BuyersRoute
+  '/business-travel': typeof BusinessTravelRoute
+  '/car-home': typeof CarHomeRoute
   '/contact': typeof ContactRoute
-  '/development': typeof DevelopmentRoute
-  '/faq': typeof FaqRoute
+  '/health': typeof HealthRoute
+  '/life': typeof LifeRoute
+  '/pension': typeof PensionRoute
   '/privacy': typeof PrivacyRoute
-  '/properties': typeof PropertiesRoute
-  '/sellers': typeof SellersRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/accessibility': typeof AccessibilityRoute
-  '/buyers': typeof BuyersRoute
+  '/business-travel': typeof BusinessTravelRoute
+  '/car-home': typeof CarHomeRoute
   '/contact': typeof ContactRoute
-  '/development': typeof DevelopmentRoute
-  '/faq': typeof FaqRoute
+  '/health': typeof HealthRoute
+  '/life': typeof LifeRoute
+  '/pension': typeof PensionRoute
   '/privacy': typeof PrivacyRoute
-  '/properties': typeof PropertiesRoute
-  '/sellers': typeof SellersRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -114,50 +113,50 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/accessibility'
-    | '/buyers'
+    | '/business-travel'
+    | '/car-home'
     | '/contact'
-    | '/development'
-    | '/faq'
+    | '/health'
+    | '/life'
+    | '/pension'
     | '/privacy'
-    | '/properties'
-    | '/sellers'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
     | '/accessibility'
-    | '/buyers'
+    | '/business-travel'
+    | '/car-home'
     | '/contact'
-    | '/development'
-    | '/faq'
+    | '/health'
+    | '/life'
+    | '/pension'
     | '/privacy'
-    | '/properties'
-    | '/sellers'
   id:
     | '__root__'
     | '/'
     | '/about'
     | '/accessibility'
-    | '/buyers'
+    | '/business-travel'
+    | '/car-home'
     | '/contact'
-    | '/development'
-    | '/faq'
+    | '/health'
+    | '/life'
+    | '/pension'
     | '/privacy'
-    | '/properties'
-    | '/sellers'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   AccessibilityRoute: typeof AccessibilityRoute
-  BuyersRoute: typeof BuyersRoute
+  BusinessTravelRoute: typeof BusinessTravelRoute
+  CarHomeRoute: typeof CarHomeRoute
   ContactRoute: typeof ContactRoute
-  DevelopmentRoute: typeof DevelopmentRoute
-  FaqRoute: typeof FaqRoute
+  HealthRoute: typeof HealthRoute
+  LifeRoute: typeof LifeRoute
+  PensionRoute: typeof PensionRoute
   PrivacyRoute: typeof PrivacyRoute
-  PropertiesRoute: typeof PropertiesRoute
-  SellersRoute: typeof SellersRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -183,11 +182,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AccessibilityRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/buyers': {
-      id: '/buyers'
-      path: '/buyers'
-      fullPath: '/buyers'
-      preLoaderRoute: typeof BuyersRouteImport
+    '/business-travel': {
+      id: '/business-travel'
+      path: '/business-travel'
+      fullPath: '/business-travel'
+      preLoaderRoute: typeof BusinessTravelRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/car-home': {
+      id: '/car-home'
+      path: '/car-home'
+      fullPath: '/car-home'
+      preLoaderRoute: typeof CarHomeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -197,18 +203,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/development': {
-      id: '/development'
-      path: '/development'
-      fullPath: '/development'
-      preLoaderRoute: typeof DevelopmentRouteImport
+    '/health': {
+      id: '/health'
+      path: '/health'
+      fullPath: '/health'
+      preLoaderRoute: typeof HealthRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/faq': {
-      id: '/faq'
-      path: '/faq'
-      fullPath: '/faq'
-      preLoaderRoute: typeof FaqRouteImport
+    '/life': {
+      id: '/life'
+      path: '/life'
+      fullPath: '/life'
+      preLoaderRoute: typeof LifeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pension': {
+      id: '/pension'
+      path: '/pension'
+      fullPath: '/pension'
+      preLoaderRoute: typeof PensionRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy': {
@@ -218,20 +231,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/properties': {
-      id: '/properties'
-      path: '/properties'
-      fullPath: '/properties'
-      preLoaderRoute: typeof PropertiesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/sellers': {
-      id: '/sellers'
-      path: '/sellers'
-      fullPath: '/sellers'
-      preLoaderRoute: typeof SellersRouteImport
-      parentRoute: typeof rootRouteImport
-    }
   }
 }
 
@@ -239,13 +238,13 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   AccessibilityRoute: AccessibilityRoute,
-  BuyersRoute: BuyersRoute,
+  BusinessTravelRoute: BusinessTravelRoute,
+  CarHomeRoute: CarHomeRoute,
   ContactRoute: ContactRoute,
-  DevelopmentRoute: DevelopmentRoute,
-  FaqRoute: FaqRoute,
+  HealthRoute: HealthRoute,
+  LifeRoute: LifeRoute,
+  PensionRoute: PensionRoute,
   PrivacyRoute: PrivacyRoute,
-  PropertiesRoute: PropertiesRoute,
-  SellersRoute: SellersRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -3,7 +3,7 @@ import { pageHead, SITE } from "@/lib/site";
 import { PageHero } from "@/components/site/Layout";
 
 export const Route = createFileRoute("/accessibility")({
-  head: () => pageHead("הצהרת נגישות", "הצהרת הנגישות של אתר ג'ינג'י נכסים.", "/accessibility"),
+  head: () => pageHead("הצהרת נגישות", `הצהרת הנגישות של אתר ${SITE.name}.`, "/accessibility"),
   component: () => (
     <>
       <PageHero eyebrow="נגישות" title="הצהרת נגישות" />

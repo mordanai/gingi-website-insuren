@@ -13,4 +13,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://www.ginginadlan.co.il/sitemap.xml
+Sitemap: https://www.drorgingim.co.il/sitemap.xml

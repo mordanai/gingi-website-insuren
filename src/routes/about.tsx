@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { pageHead } from "@/lib/site";
 
 export const Route = createFileRoute("/about")({
-  head: () => pageHead("אודות – דרור והראל מורדן", "האנשים שמאחורי ג'ינג'י נכסים: דרור מורדן, המייסד עם למעלה מ-30 שנות ניסיון, והראל מורדן, סמנכ״ל ומומחה AI ואוטומציות.", "/about"),
+  head: () => pageHead("אודות – דרור והראל מורדן", "האנשים שמאחורי ג'ינג'י סוכנות לביטוח: דרור מורדן, המייסד עם למעלה מ-30 שנות ניסיון בביטוח, והראל מורדן, סמנכ״ל ומומחה AI ואוטומציות.", "/about"),
   component: About,
 });
 
@@ -14,8 +14,8 @@ const strengths = [
 ];
 
 const perspectives = [
-  { topic: "נקודת המבט", dror: "ניסיון מצטבר והיכרות עמוקה עם עולם הנדל״ן", harel: "חשיבה צעירה, סקרנות וראייה טכנולוגית" },
-  { topic: "הכלים", dror: "ידע מהשטח והבנת תהליכי העסקה", harel: "בינה מלאכותית ואוטומציות" },
+  { topic: "נקודת המבט", dror: "ניסיון מצטבר והיכרות עמוקה עם עולם הביטוח", harel: "חשיבה צעירה, סקרנות וראייה טכנולוגית" },
+  { topic: "הכלים", dror: "ידע מהשטח והיכרות עם כל חברות הביטוח", harel: "בינה מלאכותית ואוטומציות" },
   { topic: "הגישה", dror: "שיקול דעת וקשר אישי", harel: "יוזמה, מסירות ורצון להתקדם" },
 ];
 
@@ -47,9 +47,9 @@ function About() {
         <div className="container-site grid items-center gap-6 py-12 md:grid-cols-[1fr_17rem] md:py-16 lg:grid-cols-[1fr_23rem]">
           <div>
             <span className="eyebrow">אודות · האנשים שמאחורי העסק</span>
-            <h1 className="mt-4 text-4xl font-extrabold md:text-5xl">ג'ינג'י נכסים</h1>
+            <h1 className="mt-4 text-4xl font-extrabold md:text-5xl">ג'ינג'י סוכנות לביטוח</h1>
             <p className="mt-4 max-w-2xl text-2xl font-medium leading-snug md:text-3xl">ניסיון של שלושה עשורים.<br />אנרגיה של דור חדש.</p>
-            <p className="mt-4 max-w-xl leading-relaxed text-muted-foreground">דרור והראל מורדן — חיבור בין היכרות עמוקה עם הנדל״ן לחשיבה צעירה וטכנולוגית. עם אנשים, בשביל אנשים.</p>
+            <p className="mt-4 max-w-xl leading-relaxed text-muted-foreground">דרור והראל מורדן — חיבור בין היכרות עמוקה עם עולם הביטוח לחשיבה צעירה וטכנולוגית. עם אנשים, בשביל אנשים.</p>
           </div>
           <div className="hidden md:block"><ExperienceDrawing /></div>
         </div>
@@ -63,8 +63,8 @@ function About() {
             </div>
             <h2 className="mt-6 text-3xl font-extrabold md:text-4xl">דרור מורדן</h2>
             <p className="mt-2 font-bold text-primary-deep">מייסד ומנכ״ל</p>
-            <p className="mt-6 text-lg leading-relaxed">בנה את ג'ינג'י נכסים מאפס, ומביא איתו למעלה מ־30 שנות ניסיון בעולם הנדל״ן.</p>
-            <p className="mt-4 leading-relaxed text-muted-foreground">הניסיון של דרור הוא הבסיס לפעילות החברה: היכרות עם השוק, הבנת המורכבות של כל עסקה וליווי אישי. לאורך הדרך, הקשר עם האנשים נשאר במרכז — הקשבה, שיקול דעת ומילה שאפשר לסמוך עליה.</p>
+            <p className="mt-6 text-lg leading-relaxed">בנה את ג'ינג'י סוכנות לביטוח מאפס, ומביא איתו למעלה מ־30 שנות ניסיון בעולם הביטוח.</p>
+            <p className="mt-4 leading-relaxed text-muted-foreground">הניסיון של דרור הוא הבסיס לפעילות הסוכנות: היכרות עם כל חברות הביטוח, הבנה של מה שכתוב באותיות הקטנות וליווי אישי. לאורך הדרך, הקשר עם האנשים נשאר במרכז — הקשבה, שיקול דעת ומילה שאפשר לסמוך עליה.</p>
             <div className="about-profile-rule mt-8" aria-hidden="true" />
             <p className="mt-4 text-sm font-medium">ניסיון מהשטח / ראייה רחבה / יחס אישי</p>
           </article>
@@ -108,8 +108,8 @@ function About() {
             <h2 className="mt-4 text-3xl font-extrabold">נבנה מאפס.<br />ממשיך קדימה.</h2>
           </div>
           <div className="text-lg leading-relaxed text-muted-foreground">
-            <p>ג'ינג'י נכסים נוסדה על ידי דרור מורדן, מתוך עשייה וניסיון שנצברו לאורך למעלה משלושה עשורים. היום, לצד הניסיון הזה, הראל מוסיף נקודת מבט צעירה ומומחיות טכנולוגית.</p>
-            <p className="mt-5">החברה עוסקת בתיווך דירות, בתים, מגרשים, נכסים מסחריים ומשרדים, וביזמות נדל״ן בכל אזורי הארץ. מה שמחבר את כל תחומי הפעילות הוא אותו יחס אישי: להבין את הצרכים, לדבר בגובה העיניים וללוות אתכם לאורך הדרך.</p>
+            <p>ג'ינג'י סוכנות לביטוח נוסדה על ידי דרור מורדן, מתוך עשייה וניסיון שנצברו לאורך למעלה משלושה עשורים. היום, לצד הניסיון הזה, הראל מוסיף נקודת מבט צעירה ומומחיות טכנולוגית.</p>
+            <p className="mt-5">הסוכנות עובדת מול כל חברות הביטוח ובכל ענפי הביטוח: בריאות, חיים, רכב, דירה, עסקים, נסיעות לחו״ל ופנסיה, עם התמחות בביטוחי בריאות. מה שמחבר את כל התחומים הוא אותו יחס אישי: להבין את הצרכים, לדבר בגובה העיניים וללוות אתכם לאורך הדרך, גם כשצריך להגיש תביעה.</p>
           </div>
         </div>
       </section>

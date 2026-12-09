@@ -1,11 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { MapPin, Phone, Mail, MessageCircle } from "lucide-react";
-import { pageHead, SITE, telUrl, whatsappUrl } from "@/lib/site";
+import { MapPin, Phone, Mail, MessageCircle, Clock } from "lucide-react";
+import { INSURANCE_TOPICS, pageHead, SITE, telUrl, whatsappUrl } from "@/lib/site";
 import { PageHero } from "@/components/site/Layout";
 import { LeadForm, BASIC_FIELDS } from "@/components/site/LeadForm";
 
 export const Route = createFileRoute("/contact")({
-  head: () => pageHead("צור קשר – מתווך בראשון לציון", "צרו קשר עם ג'ינג'י נכסים: משרד בפאול גורינגר 4, ראשון לציון, קומה 7, יחידה 713. טלפון, וואטסאפ, מייל וטופס פנייה.", "/contact"),
+  head: () => pageHead("צור קשר – סוכנות ביטוח בראשון לציון", "צרו קשר עם ג'ינג'י סוכנות לביטוח: משרד בפאול גורינגר 4, ראשון לציון, קומה 7, יחידה 713. טלפון, וואטסאפ, מייל וטופס פנייה.", "/contact"),
   component: Contact,
 });
 
@@ -15,6 +15,7 @@ function Contact() {
     { icon: Phone, label: "טלפון", value: SITE.phoneDisplay, href: telUrl() },
     { icon: MessageCircle, label: "וואטסאפ", value: "שלחו הודעה", href: whatsappUrl() },
     { icon: Mail, label: "אימייל", value: SITE.email, href: `mailto:${SITE.email}` },
+    { icon: Clock, label: "שעות פעילות", value: SITE.hours.map((h) => `${h.days} ${h.time}`).join(" · ") },
   ];
   return (
     <>
@@ -31,12 +32,12 @@ function Contact() {
                 </div>
               </div>
             ))}
-            <iframe title={`מפת משרד ג'ינג'י נכסים – ${SITE.address}`} src={`https://www.google.com/maps?q=${encodeURIComponent(SITE.address)}&output=embed`} className="mt-6 h-72 w-full rounded-xl border border-border" loading="lazy" />
+            <iframe title={`מפת משרד ${SITE.name} – ${SITE.address}`} src={`https://www.google.com/maps?q=${encodeURIComponent(SITE.address)}&output=embed`} className="mt-6 h-72 w-full rounded-xl border border-border" loading="lazy" />
           </div>
           <div className="lg:col-span-3 rounded-2xl border border-border p-6 md:p-10">
             <h2 className="text-2xl font-extrabold">שלחו לנו הודעה</h2>
             <div className="mt-6">
-              <LeadForm formType="general" fields={[...BASIC_FIELDS, { name: "email", label: "אימייל", type: "email" }, { name: "subject", label: "נושא הפנייה", type: "select", options: ["קנייה", "מכירה", "השכרה", "נכס מסחרי", "יזמות", "אחר"] }, { name: "notes", label: "הודעה", type: "textarea" }]} />
+              <LeadForm formType="general" fields={[...BASIC_FIELDS, { name: "email", label: "אימייל", type: "email" }, { name: "subject", label: "נושא הפנייה", type: "select", options: INSURANCE_TOPICS }, { name: "notes", label: "הודעה", type: "textarea" }]} />
             </div>
           </div>
         </div>
