@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Menu, X, Phone, Mail, MapPin, Accessibility, MessageCircle, Clock } from "lucide-react";
-import { LOGO_URL, NAV, SITE, telUrl, whatsappUrl } from "@/lib/site";
+import { LOGO_URL, NAV, SITE, officeTelUrl, telUrl, whatsappUrl } from "@/lib/site";
 import { PolicyDrawing } from "@/components/site/PolicyDrawing";
 
 export function Logo({ inverted }: { inverted?: boolean }) {
@@ -70,7 +70,7 @@ export function Footer() {
           <h2 className="text-sm font-bold text-primary">יצירת קשר</h2>
           <ul className="mt-4 space-y-3 text-sm text-muted-foreground">
             <li className="flex gap-2"><MapPin className="h-4 w-4 shrink-0 text-primary" aria-hidden />{SITE.address}</li>
-            <li className="flex gap-2"><Phone className="h-4 w-4 shrink-0 text-primary" aria-hidden /><a href={telUrl()}>{SITE.phoneDisplay}</a></li>
+            <li className="flex gap-2"><Phone className="h-4 w-4 shrink-0 text-primary" aria-hidden /><span>נייד <a href={telUrl()} dir="ltr">{SITE.phoneDisplay}</a> · משרד <a href={officeTelUrl()} dir="ltr">{SITE.officePhoneDisplay}</a></span></li>
             <li className="flex gap-2"><Mail className="h-4 w-4 shrink-0 text-primary" aria-hidden /><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
             <li className="flex gap-2"><Clock className="h-4 w-4 shrink-0 text-primary" aria-hidden /><span>{SITE.hours.map((h) => `${h.days} ${h.time}`).join(" · ")}</span></li>
           </ul>
@@ -78,7 +78,7 @@ export function Footer() {
       </div>
       <div className="border-t border-border">
         <div className="container-site flex flex-col gap-2 py-5 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} {SITE.name}</p>
+          <p>© {new Date().getFullYear()} {SITE.legalName}</p>
           <p className="flex gap-4">
             <Link to="/accessibility" className="hover:text-primary">הצהרת נגישות</Link>
             <Link to="/privacy" className="hover:text-primary">מדיניות פרטיות</Link>
@@ -180,7 +180,7 @@ export function FormSection({
                 </li>
                 <li className="flex items-start gap-3">
                   <Phone className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden />
-                  <a href={telUrl()} dir="ltr" className="font-medium text-foreground transition-colors hover:text-primary-deep">{SITE.phoneDisplay}</a>
+                  <span className="font-medium text-foreground"><a href={telUrl()} dir="ltr" className="transition-colors hover:text-primary-deep">{SITE.phoneDisplay}</a> · <a href={officeTelUrl()} dir="ltr" className="transition-colors hover:text-primary-deep">{SITE.officePhoneDisplay}</a></span>
                 </li>
                 <li className="flex items-start gap-3">
                   <Mail className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden />

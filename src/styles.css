@@ -519,20 +519,49 @@ a.svc-card:focus-visible { outline: 3px solid var(--ring); outline-offset: 3px; 
   .svc-row-5 .svc-title { font-size: 1.4rem; }
 }
 
-/* Coverage orbit: all insurance areas around the agency */
+/* Coverage orbit: all insurance areas around the agency.
+   Entrance is scroll-driven (view-timeline on the svg); idle motion is time-based and infinite. */
+.orbit { view-timeline: --orbit block; }
 .orbit .orbit-ring { fill: none; stroke: var(--border); stroke-width: 1.5; }
+.orbit .orbit-mark { fill: var(--primary); opacity: .55; }
 .orbit .orbit-spoke { stroke: var(--border); stroke-width: 1.5; }
+.orbit .orbit-flow { stroke: var(--primary); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 3 22; opacity: 0; }
+.orbit .orbit-dot { fill: var(--primary); }
+.orbit .orbit-dot-soft { fill: var(--foreground); opacity: .35; }
 .orbit .orbit-core { fill: var(--background); stroke: color-mix(in oklab, var(--primary) 40%, transparent); stroke-width: 1.5; }
-.orbit .orbit-node circle { fill: var(--background); stroke: color-mix(in oklab, var(--foreground) 30%, transparent); stroke-width: 1.5; }
+.orbit .orbit-pulse { fill: none; stroke: var(--primary); stroke-width: 1.5; opacity: 0; }
+.orbit .orbit-bubble { fill: var(--background); stroke: color-mix(in oklab, var(--foreground) 30%, transparent); stroke-width: 1.5; }
 .orbit .orbit-node text { font-size: 21px; font-weight: 800; fill: var(--foreground); }
-.orbit .orbit-node.is-main circle { fill: var(--primary); stroke: none; }
+.orbit .orbit-node.is-main .orbit-bubble { fill: var(--primary); stroke: none; }
 .orbit .orbit-node.is-main text { fill: var(--primary-foreground); font-size: 25px; }
-.orbit .spin-slow { transform-box: fill-box; transform-origin: center; }
-@keyframes orbit-in { from { opacity: 0; scale: .6; } }
-@keyframes orbit-spoke-in { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .orbit .orbit-node { transform-box: fill-box; transform-origin: center; animation: orbit-in linear both; animation-timeline: view(); animation-range: entry calc(20% + var(--i) * 6%) cover calc(35% + var(--i) * 3%); }
-    .orbit .orbit-spoke { stroke-dasharray: 1; animation: orbit-spoke-in linear both; animation-timeline: view(); animation-range: entry 10% cover 35%; }
+.orbit .orbit-turn, .orbit .orbit-turn-rev, .orbit .orbit-travel, .orbit .orbit-travel-rev { transform-box: view-box; transform-origin: 400px 400px; }
+.orbit .orbit-node, .orbit .orbit-float, .orbit .orbit-pulse, .orbit .orbit-logo { transform-box: fill-box; transform-origin: center; }
+
+@keyframes orbit-rotate { to { rotate: 360deg; } }
+@keyframes orbit-rotate-rev { to { rotate: -360deg; } }
+@keyframes orbit-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -7px; } }
+@keyframes orbit-flow { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -50; } }
+@keyframes orbit-pulse { 0% { scale: 1; opacity: .55; } 100% { scale: 1.45; opacity: 0; } }
+@keyframes orbit-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes orbit-in { from { opacity: 0; scale: .5; } }
+@keyframes orbit-show { from { opacity: 0; } to { opacity: .7; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* idle life */
+  .orbit .orbit-turn { animation: orbit-rotate 60s linear infinite; }
+  .orbit .orbit-turn-rev { animation: orbit-rotate-rev 45s linear infinite; }
+  .orbit .orbit-travel { animation: orbit-rotate 18s linear infinite; }
+  .orbit .orbit-travel-rev { animation: orbit-rotate-rev 26s linear infinite; }
+  .orbit .orbit-float { animation: orbit-float 4.2s ease-in-out infinite; animation-delay: calc(var(--i, 0) * -0.6s); }
+  .orbit .orbit-flow { opacity: .7; animation: orbit-flow 1.6s linear infinite; animation-delay: calc(var(--i, 0) * -0.23s); }
+  .orbit .orbit-pulse { animation: orbit-pulse 2.8s ease-out infinite; }
+  .orbit .orbit-node .orbit-pulse { animation-delay: 1.4s; }
+
+  /* entrance while scrolling in: lines draw, circles rise one after another, flow starts last */
+  @supports (animation-timeline: view()) {
+    .orbit .orbit-draw { stroke-dasharray: 1; animation: orbit-draw linear both; animation-timeline: --orbit; animation-range: entry 0% cover 35%; }
+    .orbit .orbit-logo { animation: orbit-in linear both; animation-timeline: --orbit; animation-range: entry 5% cover 25%; }
+    .orbit .orbit-node { animation: orbit-in linear both; animation-timeline: --orbit; animation-range: entry calc(15% + var(--i) * 6%) cover calc(30% + var(--i) * 3%); }
+    .orbit .orbit-flow { animation: orbit-show linear both, orbit-flow 1.6s linear infinite; animation-timeline: --orbit, auto; animation-range: cover 35% cover 45%, normal; animation-delay: 0s, calc(var(--i, 0) * -0.23s); }
   }
 }

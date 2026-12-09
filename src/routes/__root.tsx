@@ -34,11 +34,12 @@ const BUSINESS_JSON_LD = {
     {
       "@type": "InsuranceAgency",
       name: SITE.name,
+      legalName: SITE.legalName,
       alternateName: ALT_NAMES,
       url: SITE_URL,
       logo: `${SITE_URL}${LOGO_URL}`,
       image: `${SITE_URL}/apple-touch-icon.png`,
-      telephone: `+${SITE.phoneIntl}`,
+      telephone: [`+${SITE.phoneIntl}`, `+${SITE.officePhoneIntl}`],
       email: SITE.email,
       address: {
         "@type": "PostalAddress",

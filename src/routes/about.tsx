@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { pageHead } from "@/lib/site";
 
 export const Route = createFileRoute("/about")({
-  head: () => pageHead("אודות – דרור מורדן", "ג'ינג'י סוכנות לביטוח נוסדה על ידי דרור מורדן, עם למעלה מ-30 שנות ניסיון בביטוח, עבודה מול כל חברות הביטוח והתמחות בביטוחי בריאות.", "/about"),
+  head: () => pageHead("אודות – דרור מורדן", "ג'ינג'י סוכנות לביטוח נוסדה על ידי דרור מורדן – סוכן ביטוח ומאמן אישי, עסקי ומשפחתי, עם למעלה מ-30 שנות ניסיון, עבודה מול כל חברות הביטוח והתמחות בביטוחי בריאות.", "/about"),
   component: About,
 });
 
@@ -62,11 +62,13 @@ function About() {
               <span dir="ltr" className="text-5xl font-light text-primary-deep" aria-label="למעלה משלושים שנות ניסיון">30+</span>
             </div>
             <h2 className="mt-6 text-3xl font-extrabold md:text-4xl">דרור מורדן</h2>
-            <p className="mt-2 font-bold text-primary-deep">מייסד ומנכ״ל</p>
+            <p className="mt-2 font-bold text-primary-deep">מייסד ומנכ״ל · סוכן ביטוח</p>
+            <p className="mt-1 text-sm font-medium text-muted-foreground">מאמן אישי | עסקי | משפחתי</p>
             <p className="mt-6 text-lg leading-relaxed">בנה את ג'ינג'י סוכנות לביטוח מאפס, ומביא איתו למעלה מ־30 שנות ניסיון בעולם הביטוח.</p>
             <p className="mt-4 leading-relaxed text-muted-foreground">הניסיון של דרור הוא הבסיס לפעילות הסוכנות: היכרות עם כל חברות הביטוח, הבנה של מה שכתוב באותיות הקטנות וליווי אישי. לאורך הדרך, הקשר עם האנשים נשאר במרכז — הקשבה, שיקול דעת ומילה שאפשר לסמוך עליה.</p>
+            <p className="mt-4 leading-relaxed text-muted-foreground">לצד עבודתו כסוכן ביטוח, דרור הוא גם מאמן אישי, עסקי ומשפחתי. הוא מביא את אותה הקשבה לכל שיחה על ביטוח: להבין קודם מה חשוב לכם ולמשפחה שלכם, ורק אחר כך לבנות את הכיסוי. דרור מוביל גם את ג'ינג'י נכסים, משרד לתיווך ויזמות נדל״ן.</p>
             <div className="about-profile-rule mt-8" aria-hidden="true" />
-            <p className="mt-4 text-sm font-medium">ניסיון מהשטח / כל חברות הביטוח / יחס אישי</p>
+            <p className="mt-4 text-sm font-medium">ניסיון מהשטח / כל חברות הביטוח / הקשבה של מאמן</p>
           </article>
           <dl className="grid content-center border-t border-border md:border-s md:border-t-0">
             {[["30+", "שנות ניסיון בביטוח"], ["10,000+", "לקוחות"], ["כל", "חברות הביטוח"]].map(([v, l]) => (

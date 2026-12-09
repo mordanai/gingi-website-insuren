@@ -1,11 +1,14 @@
 // Business details of ג'ינג'י סוכנות לביטוח.
 export const SITE = {
   name: "ג'ינג'י סוכנות לביטוח",
+  legalName: "ג'ינג'י סוכנות לביטוח בע\"מ",
   shortName: "ג'ינג'י סוכנות לביטוח",
   address: "פאול גורינגר 4, ראשון לציון, קומה 7, יחידה 713",
   email: "drorgingim1@gmail.com",
   phoneDisplay: "050-796-3007",
   phoneIntl: "972507963007",
+  officePhoneDisplay: "03-5609429",
+  officePhoneIntl: "97235609429",
   hours: [
     { days: "ראשון–חמישי", time: "9:00–22:00" },
     { days: "שישי", time: "9:00–14:00" },
@@ -28,6 +31,7 @@ export const SITE_URL = "https://www.drorgingim.co.il";
 export const whatsappUrl = () =>
   `https://wa.me/${SITE.phoneIntl}?text=${encodeURIComponent(SITE.whatsappText)}`;
 export const telUrl = () => `tel:+${SITE.phoneIntl}`;
+export const officeTelUrl = () => `tel:+${SITE.officePhoneIntl}`;
 
 export const NAV = [
   { to: "/", label: "דף הבית" },

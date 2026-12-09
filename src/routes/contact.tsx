@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { MapPin, Phone, Mail, MessageCircle, Clock } from "lucide-react";
-import { INSURANCE_TOPICS, pageHead, SITE, telUrl, whatsappUrl } from "@/lib/site";
+import { INSURANCE_TOPICS, pageHead, SITE, officeTelUrl, telUrl, whatsappUrl } from "@/lib/site";
 import { PageHero } from "@/components/site/Layout";
 import { LeadForm, BASIC_FIELDS } from "@/components/site/LeadForm";
 
@@ -12,7 +12,8 @@ export const Route = createFileRoute("/contact")({
 function Contact() {
   const items = [
     { icon: MapPin, label: "כתובת", value: SITE.address },
-    { icon: Phone, label: "טלפון", value: SITE.phoneDisplay, href: telUrl() },
+    { icon: Phone, label: "נייד", value: SITE.phoneDisplay, href: telUrl() },
+    { icon: Phone, label: "משרד", value: SITE.officePhoneDisplay, href: officeTelUrl() },
     { icon: MessageCircle, label: "וואטסאפ", value: "שלחו הודעה", href: whatsappUrl() },
     { icon: Mail, label: "אימייל", value: SITE.email, href: `mailto:${SITE.email}` },
     { icon: Clock, label: "שעות פעילות", value: SITE.hours.map((h) => `${h.days} ${h.time}`).join(" · ") },
