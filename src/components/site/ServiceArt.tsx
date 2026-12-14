@@ -1,6 +1,6 @@
 // Line-art emblem for each insurance area — blueprint style, drawn in the card's own text color.
 // Lines self-draw via CSS scroll-driven animation (pathLength=1 + stroke-dashoffset), see .svc-art in styles.css.
-export type ArtKey = "health" | "life" | "pension";
+export type ArtKey = "health" | "life" | "travel" | "pension";
 
 const L = {
   fill: "none",
@@ -45,6 +45,23 @@ function Life() {
   );
 }
 
+function Travel() {
+  return (
+    <>
+      <path d="M22 60 H74 V102 H22 Z" {...F} />
+      <path d="M10 104 H110" {...L} />
+      <path d="M22 60 H74 V102 H22 Z" {...L} />
+      <path d="M38 60 V51 H58 V60" {...L} />
+      <path d="M36 60 V102 M60 60 V102" {...L} />
+      <circle cx="30" cy="104" r="2" {...D} />
+      <circle cx="66" cy="104" r="2" {...D} />
+      <path d="M20 40 Q56 4 98 24" {...L} strokeDasharray="0.04 0.05" />
+      <path d="M98 24 L86 14 L90 26 L80 32 L104 30 Z" {...L} />
+      <circle cx="20" cy="40" r="2.6" {...D} />
+    </>
+  );
+}
+
 function Pension() {
   return (
     <>
@@ -60,7 +77,7 @@ function Pension() {
   );
 }
 
-const ART: Record<ArtKey, () => React.JSX.Element> = { health: Health, life: Life, pension: Pension };
+const ART: Record<ArtKey, () => React.JSX.Element> = { health: Health, life: Life, travel: Travel, pension: Pension };
 
 export function ServiceArt({ k }: { k: ArtKey }) {
   const C = ART[k];

@@ -17,6 +17,7 @@ import { Route as HealthRouteImport } from './routes/health'
 import { Route as LifeRouteImport } from './routes/life'
 import { Route as PensionRouteImport } from './routes/pension'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as TravelRouteImport } from './routes/travel'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -58,6 +59,11 @@ const PrivacyRoute = PrivacyRouteImport.update({
   path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TravelRoute = TravelRouteImport.update({
+  id: '/travel',
+  path: '/travel',
+  getParentRoute: () => rootRouteImport,
+} as any)
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
@@ -67,6 +73,7 @@ export interface FileRoutesByFullPath {
   '/life': typeof LifeRoute
   '/pension': typeof PensionRoute
   '/privacy': typeof PrivacyRoute
+  '/travel': typeof TravelRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -77,6 +84,7 @@ export interface FileRoutesByTo {
   '/life': typeof LifeRoute
   '/pension': typeof PensionRoute
   '/privacy': typeof PrivacyRoute
+  '/travel': typeof TravelRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -88,6 +96,7 @@ export interface FileRoutesById {
   '/life': typeof LifeRoute
   '/pension': typeof PensionRoute
   '/privacy': typeof PrivacyRoute
+  '/travel': typeof TravelRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -100,6 +109,7 @@ export interface FileRouteTypes {
     | '/life'
     | '/pension'
     | '/privacy'
+    | '/travel'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -110,6 +120,7 @@ export interface FileRouteTypes {
     | '/life'
     | '/pension'
     | '/privacy'
+    | '/travel'
   id:
     | '__root__'
     | '/'
@@ -120,6 +131,7 @@ export interface FileRouteTypes {
     | '/life'
     | '/pension'
     | '/privacy'
+    | '/travel'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -131,6 +143,7 @@ export interface RootRouteChildren {
   LifeRoute: typeof LifeRoute
   PensionRoute: typeof PensionRoute
   PrivacyRoute: typeof PrivacyRoute
+  TravelRoute: typeof TravelRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -191,6 +204,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/travel': {
+      id: '/travel'
+      path: '/travel'
+      fullPath: '/travel'
+      preLoaderRoute: typeof TravelRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -203,6 +223,7 @@ const rootRouteChildren: RootRouteChildren = {
   LifeRoute: LifeRoute,
   PensionRoute: PensionRoute,
   PrivacyRoute: PrivacyRoute,
+  TravelRoute: TravelRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

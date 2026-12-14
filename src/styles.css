@@ -454,13 +454,10 @@
   }
 }
 
-/* Three insurance areas: same cards as .svc-row, three across */
+/* Service cards as links */
 .svc-deep { --c: var(--primary-deep); --ct: var(--primary-foreground); }
 a.svc-card { text-decoration: none; }
 a.svc-card:focus-visible { outline: 3px solid var(--ring); outline-offset: 3px; }
-@media (min-width: 768px) {
-  .svc-row-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
 
 /* Coverage orbit: all insurance areas around the agency.
    Entrance is scroll-driven (view-timeline on the svg); idle motion is time-based and infinite. */

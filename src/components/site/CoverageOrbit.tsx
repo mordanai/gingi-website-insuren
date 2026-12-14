@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import { LOGO_URL } from "@/lib/site";
 
-// Insurance areas around the agency (health, life and savings only — no general insurance license).
+// Insurance areas around the agency: health, life, travel and savings (no general insurance).
 // Health is highlighted as the agency's specialty.
 // Motion is pure CSS (see "Coverage orbit" in styles.css): lines draw and circles rise as the
 // diagram scrolls into view, then rings turn, dots travel the orbit, links pulse toward the
@@ -12,6 +12,7 @@ const AREAS: { lines: string[]; main?: boolean }[] = [
   { lines: ["סיעודי"] },
   { lines: ["חיים"] },
   { lines: ["אובדן", "כושר", "עבודה"] },
+  { lines: ["נסיעות", "לחו״ל"] },
   { lines: ["פנסיה"] },
   { lines: ["גמל", "והשתלמות"] },
 ];
@@ -25,7 +26,7 @@ export function CoverageOrbit() {
     return { ...a, x: Math.round(C + R * Math.cos(angle)), y: Math.round(C + R * Math.sin(angle)) };
   });
   return (
-    <svg viewBox="0 0 800 800" className="orbit h-full w-full" role="img" aria-label="ביטוח וחיסכון במקום אחד: בריאות, מחלות קשות, סיעודי, חיים, אובדן כושר עבודה, פנסיה, גמל והשתלמות">
+    <svg viewBox="0 0 800 800" className="orbit h-full w-full" role="img" aria-label="ביטוח וחיסכון במקום אחד: בריאות, מחלות קשות, סיעודי, חיים, אובדן כושר עבודה, נסיעות לחו״ל, פנסיה, גמל והשתלמות">
       {/* rings */}
       <g className="orbit-turn">
         <circle cx={C} cy={C} r="350" className="orbit-ring" strokeDasharray="4 10" />

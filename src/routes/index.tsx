@@ -10,14 +10,15 @@ import { PolicyDrawing } from "@/components/site/PolicyDrawing";
 import { ServiceArt, type ArtKey } from "@/components/site/ServiceArt";
 
 export const Route = createFileRoute("/")({
-  head: () => pageHead("ביטוח בריאות, חיים ופנסיה", "ג'ינג'י סוכנות לביטוח בע\"מ – ביטוח בריאות, מחלות קשות, סיעודי, חיים ופנסיה מול כל חברות הביטוח. סוכנות בראשון לציון עם 30+ שנות ניסיון וליווי אישי.", "/"),
+  head: () => pageHead("ביטוח בריאות, חיים ופנסיה", "ג'ינג'י סוכנות לביטוח בע\"מ – ביטוח בריאות, מחלות קשות, סיעודי, תאונות אישיות, חיים, נסיעות לחו\"ל ופנסיה מול כל חברות הביטוח. סוכנות בראשון לציון עם 30+ שנות ניסיון וליווי אישי.", "/"),
   component: Index,
 });
 
 const services = [
   { n: "01", title: "ביטוח בריאות", to: "/health", cls: "svc-flame", art: "health" },
   { n: "02", title: "ביטוח חיים", to: "/life", cls: "svc-ink", art: "life" },
-  { n: "03", title: "פנסיה וחיסכון", to: "/pension", cls: "svc-sand", art: "pension" },
+  { n: "03", title: "נסיעות לחו״ל", to: "/travel", cls: "svc-sand", art: "travel" },
+  { n: "04", title: "פנסיה וחיסכון", to: "/pension", cls: "svc-clay", art: "pension" },
 ] as const satisfies readonly { n: string; title: string; to: string; cls: string; art: ArtKey }[];
 
 
@@ -46,7 +47,7 @@ function Index() {
               שומרים על מה שחשוב.<br /><span className="text-primary">מלווים אנשים.</span>
             </h1>
             <p className="block-rise mt-6 max-w-lg text-lg text-muted-foreground" style={{ animationDelay: "0.3s" }}>
-              יותר מ־30 שנה בעולם הביטוח, עם התמחות בביטוחי בריאות. ביטוח בריאות, מחלות קשות, סיעודי, חיים ופנסיה – מול כל חברות הביטוח, עם יחס אישי.
+              יותר מ־30 שנה בעולם הביטוח, עם התמחות בביטוחי בריאות. ביטוח בריאות, מחלות קשות, סיעודי, תאונות אישיות, חיים, נסיעות לחו״ל ופנסיה – מול כל חברות הביטוח, עם יחס אישי.
             </p>
             <div className="block-rise mt-9 flex flex-col gap-3 sm:flex-row" style={{ animationDelay: "0.45s" }}>
               <Link to="/contact" className="rounded-full bg-primary px-8 py-3.5 text-center font-bold text-primary-foreground transition-colors hover:bg-primary-deep">לבדיקת תיק ביטוח</Link>
@@ -114,7 +115,7 @@ function Index() {
             <h2 className="text-4xl font-extrabold md:text-5xl">ענפי הביטוח שלנו</h2>
             <Link to="/contact" className="hidden items-center gap-2 font-bold text-primary-deep md:inline-flex">דברו איתנו <ArrowLeft className="h-5 w-5" aria-hidden /></Link>
           </div>
-          <div className="svc-row svc-row-3">
+          <div className="svc-row">
             {services.map((s, i) => (
               <div key={s.n} className="reveal" style={{ "--d": `${i * 7}%` } as React.CSSProperties}>
                 <Link to={s.to} className={`svc-card ${s.cls}`}>
