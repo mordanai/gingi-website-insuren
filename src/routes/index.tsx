@@ -10,16 +10,14 @@ import { PolicyDrawing } from "@/components/site/PolicyDrawing";
 import { ServiceArt, type ArtKey } from "@/components/site/ServiceArt";
 
 export const Route = createFileRoute("/")({
-  head: () => pageHead("כל ענפי הביטוח, התמחות בביטוחי בריאות", "ג'ינג'י סוכנות לביטוח בע\"מ – ביטוח בריאות, חיים, רכב, דירה, עסקים, נסיעות לחו\"ל ופנסיה מול כל חברות הביטוח. סוכנות בראשון לציון עם 30+ שנות ניסיון וליווי אישי.", "/"),
+  head: () => pageHead("ביטוח בריאות, חיים ופנסיה", "ג'ינג'י סוכנות לביטוח בע\"מ – ביטוח בריאות, מחלות קשות, סיעודי, חיים ופנסיה מול כל חברות הביטוח. סוכנות בראשון לציון עם 30+ שנות ניסיון וליווי אישי.", "/"),
   component: Index,
 });
 
 const services = [
   { n: "01", title: "ביטוח בריאות", to: "/health", cls: "svc-flame", art: "health" },
   { n: "02", title: "ביטוח חיים", to: "/life", cls: "svc-ink", art: "life" },
-  { n: "03", title: "רכב ודירה", to: "/car-home", cls: "svc-sand", art: "carhome" },
-  { n: "04", title: "עסקים ונסיעות", to: "/business-travel", cls: "svc-clay", art: "biztravel" },
-  { n: "05", title: "פנסיה וחיסכון", to: "/pension", cls: "svc-deep", art: "pension" },
+  { n: "03", title: "פנסיה וחיסכון", to: "/pension", cls: "svc-sand", art: "pension" },
 ] as const satisfies readonly { n: string; title: string; to: string; cls: string; art: ArtKey }[];
 
 
@@ -43,12 +41,12 @@ function Index() {
         <PlusGrid className="-right-10 bottom-0 h-64 w-80" />
         <div className="container-site relative grid min-h-[min(86vh,760px)] items-center gap-10 py-14 lg:grid-cols-[1.05fr_1fr]">
           <div>
-            <p className="block-rise text-sm font-bold text-primary-deep">ג'ינג'י סוכנות לביטוח בע"מ · כל ענפי הביטוח</p>
+            <p className="block-rise text-sm font-bold text-primary-deep">ג'ינג'י סוכנות לביטוח בע"מ · בריאות, חיים ופנסיה</p>
             <h1 className="block-rise mt-5 text-5xl font-extrabold leading-[1.02] tracking-tight md:text-7xl" style={{ animationDelay: "0.15s" }}>
               שומרים על מה שחשוב.<br /><span className="text-primary">מלווים אנשים.</span>
             </h1>
             <p className="block-rise mt-6 max-w-lg text-lg text-muted-foreground" style={{ animationDelay: "0.3s" }}>
-              יותר מ־30 שנה בעולם הביטוח, עם התמחות בביטוחי בריאות. בריאות, חיים, רכב, דירה, עסקים, נסיעות ופנסיה – מול כל חברות הביטוח, עם יחס אישי.
+              יותר מ־30 שנה בעולם הביטוח, עם התמחות בביטוחי בריאות. ביטוח בריאות, מחלות קשות, סיעודי, חיים ופנסיה – מול כל חברות הביטוח, עם יחס אישי.
             </p>
             <div className="block-rise mt-9 flex flex-col gap-3 sm:flex-row" style={{ animationDelay: "0.45s" }}>
               <Link to="/contact" className="rounded-full bg-primary px-8 py-3.5 text-center font-bold text-primary-foreground transition-colors hover:bg-primary-deep">לבדיקת תיק ביטוח</Link>
@@ -78,7 +76,7 @@ function Index() {
               </h2>
               <span aria-hidden className="reveal mt-8 block h-px w-24 bg-foreground/20" />
               <p className="reveal mt-8 max-w-sm text-lg leading-relaxed text-muted-foreground md:text-xl">
-                במקום להתרוצץ בין חברות ופוליסות — סוכנות אחת שבודקת, משווה ומלווה אתכם בכל ענפי הביטוח.
+                במקום להתרוצץ בין חברות ופוליסות — סוכנות אחת שבודקת, משווה ומלווה אתכם בבריאות, בחיים ובחיסכון.
               </p>
             </div>
             <div className="relative h-[70vh] md:h-auto">
@@ -102,7 +100,7 @@ function Index() {
         <div className="container-site relative mx-auto max-w-3xl text-center">
           <h2 className="reveal text-4xl font-extrabold md:text-6xl">הסיפור שלנו</h2>
           <p className="reveal mt-8 text-lg leading-relaxed text-muted-foreground">
-            ביטוח הוא לא עוד מסמך במגירה. זו הבריאות של המשפחה, הבית, העסק שנבנה בעבודה קשה והחיסכון לעתיד. בג'ינג'י סוכנות לביטוח בע"מ אנחנו מלווים כבר יותר משלושה עשורים אלפי לקוחות – עם היכרות עמוקה עם עולם הביטוח, שקיפות מלאה ויחס אישי, גם ביום שבו צריך את הביטוח באמת.
+            ביטוח הוא לא עוד מסמך במגירה. זו הבריאות של המשפחה, הפרנסה והחיסכון לעתיד. בג'ינג'י סוכנות לביטוח בע"מ אנחנו מלווים כבר יותר משלושה עשורים אלפי לקוחות – עם היכרות עמוקה עם עולם הביטוח, שקיפות מלאה ויחס אישי, גם ביום שבו צריך את הביטוח באמת.
           </p>
           <Link to="/about" className="reveal mt-10 inline-flex items-center gap-4 font-bold">
             <span className="h-px w-16 bg-foreground md:w-28" />קרא עוד<span className="h-px w-16 bg-foreground md:w-28" />
@@ -116,7 +114,7 @@ function Index() {
             <h2 className="text-4xl font-extrabold md:text-5xl">ענפי הביטוח שלנו</h2>
             <Link to="/contact" className="hidden items-center gap-2 font-bold text-primary-deep md:inline-flex">דברו איתנו <ArrowLeft className="h-5 w-5" aria-hidden /></Link>
           </div>
-          <div className="svc-row svc-row-5">
+          <div className="svc-row svc-row-3">
             {services.map((s, i) => (
               <div key={s.n} className="reveal" style={{ "--d": `${i * 7}%` } as React.CSSProperties}>
                 <Link to={s.to} className={`svc-card ${s.cls}`}>

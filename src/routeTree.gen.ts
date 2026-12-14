@@ -12,8 +12,6 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AccessibilityRouteImport } from './routes/accessibility'
-import { Route as BusinessTravelRouteImport } from './routes/business-travel'
-import { Route as CarHomeRouteImport } from './routes/car-home'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as HealthRouteImport } from './routes/health'
 import { Route as LifeRouteImport } from './routes/life'
@@ -33,16 +31,6 @@ const AboutRoute = AboutRouteImport.update({
 const AccessibilityRoute = AccessibilityRouteImport.update({
   id: '/accessibility',
   path: '/accessibility',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const BusinessTravelRoute = BusinessTravelRouteImport.update({
-  id: '/business-travel',
-  path: '/business-travel',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CarHomeRoute = CarHomeRouteImport.update({
-  id: '/car-home',
-  path: '/car-home',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactRoute = ContactRouteImport.update({
@@ -74,8 +62,6 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/accessibility': typeof AccessibilityRoute
-  '/business-travel': typeof BusinessTravelRoute
-  '/car-home': typeof CarHomeRoute
   '/contact': typeof ContactRoute
   '/health': typeof HealthRoute
   '/life': typeof LifeRoute
@@ -86,8 +72,6 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/accessibility': typeof AccessibilityRoute
-  '/business-travel': typeof BusinessTravelRoute
-  '/car-home': typeof CarHomeRoute
   '/contact': typeof ContactRoute
   '/health': typeof HealthRoute
   '/life': typeof LifeRoute
@@ -99,8 +83,6 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/accessibility': typeof AccessibilityRoute
-  '/business-travel': typeof BusinessTravelRoute
-  '/car-home': typeof CarHomeRoute
   '/contact': typeof ContactRoute
   '/health': typeof HealthRoute
   '/life': typeof LifeRoute
@@ -113,8 +95,6 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/accessibility'
-    | '/business-travel'
-    | '/car-home'
     | '/contact'
     | '/health'
     | '/life'
@@ -125,8 +105,6 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/accessibility'
-    | '/business-travel'
-    | '/car-home'
     | '/contact'
     | '/health'
     | '/life'
@@ -137,8 +115,6 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/accessibility'
-    | '/business-travel'
-    | '/car-home'
     | '/contact'
     | '/health'
     | '/life'
@@ -150,8 +126,6 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   AccessibilityRoute: typeof AccessibilityRoute
-  BusinessTravelRoute: typeof BusinessTravelRoute
-  CarHomeRoute: typeof CarHomeRoute
   ContactRoute: typeof ContactRoute
   HealthRoute: typeof HealthRoute
   LifeRoute: typeof LifeRoute
@@ -180,20 +154,6 @@ declare module '@tanstack/react-router' {
       path: '/accessibility'
       fullPath: '/accessibility'
       preLoaderRoute: typeof AccessibilityRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/business-travel': {
-      id: '/business-travel'
-      path: '/business-travel'
-      fullPath: '/business-travel'
-      preLoaderRoute: typeof BusinessTravelRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/car-home': {
-      id: '/car-home'
-      path: '/car-home'
-      fullPath: '/car-home'
-      preLoaderRoute: typeof CarHomeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -238,8 +198,6 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   AccessibilityRoute: AccessibilityRoute,
-  BusinessTravelRoute: BusinessTravelRoute,
-  CarHomeRoute: CarHomeRoute,
   ContactRoute: ContactRoute,
   HealthRoute: HealthRoute,
   LifeRoute: LifeRoute,

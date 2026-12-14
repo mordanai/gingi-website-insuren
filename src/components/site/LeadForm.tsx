@@ -4,13 +4,11 @@ import { CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { LEADS_FORM_KEY } from "@/lib/site";
 
-export type FormType = "health" | "life" | "car-home" | "business-travel" | "pension" | "general";
+export type FormType = "health" | "life" | "pension" | "general";
 
 const FORM_TYPE_LABELS: Record<FormType, string> = {
   health: "ביטוח בריאות",
   life: "ביטוח חיים",
-  "car-home": "ביטוח רכב ודירה",
-  "business-travel": "ביטוח עסקים ונסיעות",
   pension: "פנסיה וחיסכון",
   general: "פנייה כללית",
 };

@@ -1,19 +1,19 @@
 import type { CSSProperties } from "react";
 import { LOGO_URL } from "@/lib/site";
 
-// Insurance areas around the agency: one address for every kind of cover.
+// Insurance areas around the agency (health, life and savings only — no general insurance license).
 // Health is highlighted as the agency's specialty.
 // Motion is pure CSS (see "Coverage orbit" in styles.css): lines draw and circles rise as the
 // diagram scrolls into view, then rings turn, dots travel the orbit, links pulse toward the
 // center and the circles float gently. Reduced-motion users get the finished, still diagram.
 const AREAS: { lines: string[]; main?: boolean }[] = [
   { lines: ["בריאות"], main: true },
+  { lines: ["מחלות", "קשות"] },
+  { lines: ["סיעודי"] },
   { lines: ["חיים"] },
-  { lines: ["רכב"] },
-  { lines: ["דירה"] },
-  { lines: ["עסקים"] },
-  { lines: ["נסיעות", "לחו״ל"] },
-  { lines: ["פנסיה", "וחיסכון"] },
+  { lines: ["אובדן", "כושר", "עבודה"] },
+  { lines: ["פנסיה"] },
+  { lines: ["גמל", "והשתלמות"] },
 ];
 
 const C = 400;
@@ -25,7 +25,7 @@ export function CoverageOrbit() {
     return { ...a, x: Math.round(C + R * Math.cos(angle)), y: Math.round(C + R * Math.sin(angle)) };
   });
   return (
-    <svg viewBox="0 0 800 800" className="orbit h-full w-full" role="img" aria-label="כל ענפי הביטוח במקום אחד: בריאות, חיים, רכב, דירה, עסקים, נסיעות לחו״ל, פנסיה וחיסכון">
+    <svg viewBox="0 0 800 800" className="orbit h-full w-full" role="img" aria-label="ביטוח וחיסכון במקום אחד: בריאות, מחלות קשות, סיעודי, חיים, אובדן כושר עבודה, פנסיה, גמל והשתלמות">
       {/* rings */}
       <g className="orbit-turn">
         <circle cx={C} cy={C} r="350" className="orbit-ring" strokeDasharray="4 10" />
@@ -62,13 +62,13 @@ export function CoverageOrbit() {
         <g key={n.lines.join(" ")} className={`orbit-node${n.main ? " is-main" : ""}`} style={{ "--i": i } as CSSProperties}>
           <g className="orbit-float">
             {n.main && <circle cx={n.x} cy={n.y} r="64" className="orbit-pulse" />}
-            <circle cx={n.x} cy={n.y} r={n.main ? 64 : 54} className="orbit-bubble" />
+            <circle cx={n.x} cy={n.y} r={n.main ? 64 : 60} className="orbit-bubble" />
             <text x={n.x} y={n.y} textAnchor="middle" dominantBaseline="central">
               {n.lines.length === 1 ? (
                 n.lines[0]
               ) : (
                 n.lines.map((l, j) => (
-                  <tspan key={l} x={n.x} dy={j === 0 ? "-0.6em" : "1.2em"}>{l}</tspan>
+                  <tspan key={l} x={n.x} dy={j === 0 ? `${-(n.lines.length - 1) * 0.6}em` : "1.2em"}>{l}</tspan>
                 ))
               )}
             </text>

@@ -1,6 +1,6 @@
 // Line-art emblem for each insurance area — blueprint style, drawn in the card's own text color.
 // Lines self-draw via CSS scroll-driven animation (pathLength=1 + stroke-dashoffset), see .svc-art in styles.css.
-export type ArtKey = "health" | "life" | "carhome" | "biztravel" | "pension";
+export type ArtKey = "health" | "life" | "pension";
 
 const L = {
   fill: "none",
@@ -45,40 +45,6 @@ function Life() {
   );
 }
 
-function CarHome() {
-  return (
-    <>
-      <path d="M20 104 V64 L46 44 L72 64 V104 Z" {...F} />
-      <path d="M12 104 H108" {...L} />
-      <path d="M20 104 V64 L46 44 L72 64 V104" {...L} />
-      <path d="M14 69 L46 44 L78 69" {...L} />
-      <path d="M38 104 V84 H54 V104" {...L} />
-      <path d="M58 98 V86 L66 76 H92 L100 86 H106 V98 Z" {...F} opacity={0.5} />
-      <path d="M58 98 V86 L66 76 H92 L100 86 H106 V98 Z" {...L} />
-      <path d="M68 86 H96" {...L} />
-      <circle cx="68" cy="99" r="5" {...L} />
-      <circle cx="94" cy="99" r="5" {...L} />
-      <circle cx="46" cy="58" r="2.6" {...D} />
-    </>
-  );
-}
-
-function BizTravel() {
-  return (
-    <>
-      <path d="M16 62 H80 V102 H16 Z" {...F} />
-      <path d="M10 104 H110" {...L} />
-      <path d="M16 62 H80 V102 H16 Z" {...L} />
-      <path d="M38 62 V53 H58 V62" {...L} />
-      <path d="M16 78 H80" {...L} />
-      <path d="M44 74 H52 V82 H44 Z" {...L} />
-      <path d="M20 40 Q56 4 98 24" {...L} strokeDasharray="0.04 0.05" />
-      <path d="M98 24 L86 14 L90 26 L80 32 L104 30 Z" {...L} />
-      <circle cx="20" cy="40" r="2.6" {...D} />
-    </>
-  );
-}
-
 function Pension() {
   return (
     <>
@@ -94,7 +60,7 @@ function Pension() {
   );
 }
 
-const ART: Record<ArtKey, () => React.JSX.Element> = { health: Health, life: Life, carhome: CarHome, biztravel: BizTravel, pension: Pension };
+const ART: Record<ArtKey, () => React.JSX.Element> = { health: Health, life: Life, pension: Pension };
 
 export function ServiceArt({ k }: { k: ArtKey }) {
   const C = ART[k];

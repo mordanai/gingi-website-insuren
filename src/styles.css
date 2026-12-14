@@ -454,18 +454,12 @@
   }
 }
 
-/* Five insurance areas: same cards as .svc-row, five across on wide screens */
+/* Three insurance areas: same cards as .svc-row, three across */
 .svc-deep { --c: var(--primary-deep); --ct: var(--primary-foreground); }
 a.svc-card { text-decoration: none; }
 a.svc-card:focus-visible { outline: 3px solid var(--ring); outline-offset: 3px; }
 @media (min-width: 768px) {
-  .svc-row-5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .svc-row-5 .svc-card { min-height: 24rem; }
-}
-@media (min-width: 1024px) {
-  .svc-row-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-  .svc-row-5 .svc-card { min-height: 28rem; }
-  .svc-row-5 .svc-title { font-size: 1.4rem; }
+  .svc-row-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 /* Coverage orbit: all insurance areas around the agency.

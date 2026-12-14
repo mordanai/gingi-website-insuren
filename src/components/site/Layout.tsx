@@ -58,7 +58,7 @@ export function Footer() {
       <div className="container-site grid gap-10 py-14 md:grid-cols-3">
         <div>
           <Logo />
-          <p className="mt-4 max-w-xs text-sm text-muted-foreground">כל ענפי הביטוח, מול כל חברות הביטוח, עם התמחות בביטוחי בריאות וליווי אישי.</p>
+          <p className="mt-4 max-w-xs text-sm text-muted-foreground">ביטוח בריאות, חיים ופנסיה מול כל חברות הביטוח, עם התמחות בביטוחי בריאות וליווי אישי.</p>
         </div>
         <div>
           <h2 className="text-sm font-bold text-primary">ניווט</h2>
